@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>iPAS AI應用規劃師中級｜L21 人工智慧技術應用與規劃 重點整理指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing dossier architecture + 2. User-requested palette (#F5EFE9, #E8C8BF, #A64765, #3D344F) */
+      --background: #F5EFE9;
+      --surface-container-low: #FCF9F6;
+      --surface-container: #EFE4DC;
+      --surface-container-high: #E8C8BF;
+
+      --on-surface: #3D344F;
+      --on-surface-variant: #5C526F;
+
+      --outline: #3D344F;
+      --outline-variant: #DEC7BF;
+
+      --primary: #A64765;
+      --on-primary: #FCF9F6;
+      --primary-container: #E8C8BF;
+      --on-primary-container: #3D344F;
+      --secondary: #3D344F;
+      --tertiary: #84334D;
+      --error: #A6333D;
+      --on-error: #FCF9F6;
+      --error-bg: #F7E1E3;
+
+      /* Data series */
+      --data-1: #A64765;
+      --data-2: #3D344F;
+      --data-3: #C98A9B;
+      --data-4: #766B8A;
+      --data-context: #D6C3BC;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.04em;
+      --shadow-focus: 0 0 0 3px var(--primary-container);
+
+      /* 3. Shared tokens */
+      --positive: #286654;
+      --positive-bg: #E3EFEA;
+      --warning: #8C5A1E;
+      --warning-bg: #F5EADA;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reading progress bar */
+    .reading-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--surface-container);
+      z-index: 50;
+    }
+    .reading-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Layout container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Bar & Typography */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-pill.is-accent {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .article-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .article-standfirst {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--tertiary);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+    }
+    .prose-lead {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg);
+    }
+    .prose-block {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    /* KPI / Figure cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .figure-card.is-featured {
+      background: var(--surface-container-low);
+      border-top: 3px solid var(--primary);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      line-height: 1.15;
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Quick TOC Navigation Strip */
+    .toc-strip {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--card-border);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm);
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--primary-container);
+    }
+    .toc-link:active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .toc-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .toc-link:active .toc-code {
+      color: var(--on-primary);
+    }
+
+    /* Editorial Sections */
+    .editorial-section {
+      padding-top: var(--space-md);
+    }
+
+    /* Aside / Methodology Callouts */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .aside-box.is-blush {
+      background: var(--primary-container);
+      border-top-color: var(--primary);
+    }
+    .aside-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .aside-box p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Two-column asymmetric layout for text + visual */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid.is-equal {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Concept Cards with Handout's 4-part structure */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .concept-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .concept-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .concept-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .concept-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      background: var(--surface-container);
+      padding: calc(var(--space-xs) / 2) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .concept-row {
+      display: grid;
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+    .concept-key {
+      font-weight: 700;
+      color: var(--tertiary);
+      font-size: 0.84rem;
+      padding-top: calc(var(--space-xs) / 2);
+    }
+    .concept-val {
+      color: var(--on-surface);
+    }
+    .concept-example {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      box-shadow: var(--shadow-focus);
+    }
+    .btn.is-active, .btn.is-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-primary:hover {
+      background: var(--tertiary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Chart Card */
+    .chart-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .chart-subtitle {
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .chart-wrap {
+      position: relative;
+      min-height: 360px;
+      width: 100%;
+    }
+
+    /* Evolution Pipeline SVG & Flow */
+    .pipeline-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      overflow-x: auto;
+    }
+
+    /* Computer Vision Interactive Stage */
+    .cv-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .cv-svg-frame {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .cv-svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cv-info-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+    .cv-info-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: calc(var(--space-xs) / 2) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin: var(--space-md) 0;
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    table.dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* ReAct Loop Stepper */
+    .react-stepper {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .react-nodes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .react-node {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .react-node:hover {
+      background: var(--surface-container);
+    }
+    .react-node.is-active {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .react-step-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      display: block;
+    }
+    .react-step-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .react-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .react-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+    }
+    .react-box.is-bad {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+    .react-box.is-good {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+
+    /* Searchable Cheat Sheet */
+    .filter-toolbar {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 280px;
+    }
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .text-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-container);
+      border-color: var(--primary);
+    }
+    .cheat-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .cheat-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .cheat-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .cheat-kw {
+      font-weight: 700;
+      color: var(--tertiary);
+      font-size: 0.96rem;
+    }
+    .cheat-cat {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: calc(var(--space-xs) / 2) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .cheat-ans {
+      font-size: 0.91rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+      display: none;
+    }
+
+    /* Confusable Pairs Accordion / Cards */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .diff-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .diff-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .diff-body {
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Interactive Scenario Quiz */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-score-pill {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-q {
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-q:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .quiz-q-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .quiz-q-text {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      line-height: 1.6;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      box-shadow: inset 0 0 0 2px var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      box-shadow: inset 0 0 0 2px var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-pass {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.is-fail {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .concept-row {
+        grid-template-columns: 1fr;
+        gap: calc(var(--space-xs) / 2);
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 820px) {
+      .split-grid,
+      .split-grid.is-equal,
+      .cv-stage-grid,
+      .react-detail-grid,
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .react-nodes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .chart-panel, .quiz-shell, .cv-stage-grid {
+        padding: var(--space-md);
+      }
+      .react-nodes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress"></div>
+  </div>
+
+  <main class="page-grid">
+    <!-- HERO / ARTICLE MASTHEAD -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill is-accent">L21 備考指南</span>
+          <span class="dossier-pill">一頁式重點精要</span>
+          <span class="dossier-meta">iPAS 中級 AI 應用規劃師 · 第一科</span>
+        </div>
+        <span class="dossier-meta">授課講義：彭開琼博士｜整理週期：1142–1151 屆考題</span>
+      </div>
+
+      <h1 class="article-title">iPAS AI 應用規劃師中級｜L21 人工智慧與機器學習技術應用指南</h1>
+      <p class="article-standfirst">
+        考試真正決勝的不是背誦零散專有名詞，而是看懂「商業場景需要哪種 AI 機制」——從近兩屆 100 題分佈出發，一次打通 NLP、電腦視覺、生成式 AI、多模態系統、導入評估與 MLOps 部署的決策邏輯。
+      </p>
+
+      <div class="kpi-grid">
+        <article class="figure-card is-featured">
+          <div class="figure-label">L213 數據與部署</div>
+          <div class="figure-value">47%</div>
+          <div class="figure-desc">兩屆合計 47 題，佔全科近半比重；系統集成與部署在 1151 屆更升至 13 題。</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">L21101 自然語言處理</div>
+          <div class="figure-value">16 題</div>
+          <div class="figure-desc">L211 技術類第一大宗，聚焦詞向量、BERT MLM、Transformer 自注意力與多任務權重。</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">L21203 AI 風險管理</div>
+          <div class="figure-value">10 題</div>
+          <div class="figure-desc">1151 屆增至 6 題，必考可解釋性（SHAP／Grad-CAM）、聯邦學習與法遵規範。</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">講義四欄拆解法</div>
+          <div class="figure-value">4 步</div>
+          <div class="figure-desc">以「名詞標題｜定義｜白話解釋｜簡單例子」建立情境觸發反射，杜絕觀念混淆。</div>
+        </article>
+      </div>
+
+      <nav class="toc-strip" aria-label="文章章節快速導覽">
+        <p class="toc-title">閱讀導覽 INDEX — 點擊跳轉各單元核心整理</p>
+        <div class="toc-links">
+          <a class="toc-link" href="#sec-weight"><span class="toc-code">01</span> 命題比重與趨勢</a>
+          <a class="toc-link" href="#sec-l211"><span class="toc-code">02</span> L211 四大 AI 技術</a>
+          <a class="toc-link" href="#sec-l212"><span class="toc-code">03</span> L212 導入評估與風險</a>
+          <a class="toc-link" href="#sec-l213"><span class="toc-code">04</span> L213 數據準備與部署</a>
+          <a class="toc-link" href="#sec-cheatsheet"><span class="toc-code">05</span> 考前速背與辨析庫</a>
+          <a class="toc-link" href="#sec-quiz"><span class="toc-code">06</span> 情境實戰診斷測驗</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: EXAM WEIGHTING -->
+    <section id="sec-weight" class="editorial-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 01</span>
+          <span class="dossier-meta">考情結構與資源配置</span>
+        </div>
+        <span class="dossier-meta">1142 屆 (50題) × 1151 屆 (50題)</span>
+      </div>
+
+      <h2 class="section-heading">近半考題落在「數據準備與系統部署」，單純背技術名詞只能拿三成八</h2>
+      <p class="prose-lead">
+        多數考生常將心力集中於 NLP 或生成式 AI 等熱門技術名詞，但攤開 1142 與 1151 兩屆共 100 題的分數分配，<strong>L213「數據準備與模型選擇（26 題）」與「AI 技術系統集成與部署（21 題）」合計高達 47 題</strong>；同時，「AI 技術系統集成與部署」與「AI 風險管理」在 1151 屆雙雙明顯成長，反映考題正從單點演算法走向真實企業落地的架構取捨與合規治理。
+      </p>
+
+      <div class="split-grid">
+        <div class="chart-panel">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">L21 九大子項命題分布統計</h3>
+              <p class="chart-subtitle" id="chart-subtitle-text">兩屆合計題數（總計 100 題，每屆 50 題）</p>
+            </div>
+            <div class="btn-row" role="group" aria-label="圖表檢視模式切換">
+              <button type="button" class="btn is-active" id="btn-chart-total" onclick="setChartMode('total')">合計比重</button>
+              <button type="button" class="btn" id="btn-chart-compare" onclick="setChartMode('compare')">1142 vs 1151 消長</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="examChart" aria-label="L21 九大子項命題題數長條圖"></canvas>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>子項代碼與名稱</th>
+                <th>1142</th>
+                <th>1151</th>
+                <th>合計</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>L21101 自然語言處理技術與應用</td>
+                <td class="num-cell">11</td>
+                <td class="num-cell">5</td>
+                <td class="num-cell">16</td>
+              </tr>
+              <tr>
+                <td>L21102 電腦視覺技術與應用</td>
+                <td class="num-cell">3</td>
+                <td class="num-cell">4</td>
+                <td class="num-cell">7</td>
+              </tr>
+              <tr>
+                <td>L21103 生成式 AI 技術與應用</td>
+                <td class="num-cell">4</td>
+                <td class="num-cell">4</td>
+                <td class="num-cell">8</td>
+              </tr>
+              <tr>
+                <td>L21104 多模態人工智慧應用</td>
+                <td class="num-cell">4</td>
+                <td class="num-cell">3</td>
+                <td class="num-cell">7</td>
+              </tr>
+              <tr>
+                <td>L21201 AI 導入評估</td>
+                <td class="num-cell">0</td>
+                <td class="num-cell">1</td>
+                <td class="num-cell">1</td>
+              </tr>
+              <tr>
+                <td>L21202 AI 導入規劃</td>
+                <td class="num-cell">1</td>
+                <td class="num-cell">3</td>
+                <td class="num-cell">4</td>
+              </tr>
+              <tr>
+                <td>L21203 AI 風險管理</td>
+                <td class="num-cell">4</td>
+                <td class="num-cell">6</td>
+                <td class="num-cell">10</td>
+              </tr>
+              <tr>
+                <td><strong>L21301 數據準備與模型選擇</strong></td>
+                <td class="num-cell">15</td>
+                <td class="num-cell">11</td>
+                <td class="num-cell"><strong>26</strong></td>
+              </tr>
+              <tr>
+                <td><strong>L21302 AI 技術系統集成與部署</strong></td>
+                <td class="num-cell">8</td>
+                <td class="num-cell">13</td>
+                <td class="num-cell"><strong>21</strong></td>
+              </tr>
+              <tr>
+                <td><strong>全科總計</strong></td>
+                <td class="num-cell"><strong>50</strong></td>
+                <td class="num-cell"><strong>50</strong></td>
+                <td class="num-cell"><strong>100</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="aside-box is-blush">
+        <p class="aside-title">備考策略結論</p>
+        <p>
+          準備 L21 建議以 <strong>L213（47 題）＋ L21101 NLP（16 題）＋ L21203 風險管理（10 題）</strong>為核心骨幹，掌握這三塊就涵蓋了 73% 的題目；其餘生成式 AI、電腦視覺與多模態則著重於「任務與架構配對」及「邊界條件辨析」。
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 02: L211 CORE AI TECHNOLOGIES -->
+    <section id="sec-l211" class="editorial-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 02</span>
+          <span class="dossier-meta">L211 AI 相關技術應用（共 38 題）</span>
+        </div>
+        <span class="dossier-meta">NLP · 電腦視覺 · 生成式 AI · 多模態</span>
+      </div>
+
+      <h2 class="section-heading">技術題的共同規律：不考數學推導，考你「場景需要哪種表徵與機制」</h2>
+      <p class="prose-lead">
+        L211 四大技術模組幾乎每一題都在測驗「特定業務限制下的機制選擇」。以下依講義架構拆解各子項的必考核心與白話實例。
+      </p>
+
+      <!-- 02-A NLP -->
+      <h3 class="sub-heading"><span class="index-num">02-A</span> 自然語言處理技術與應用（L21101 · 16 題）</h3>
+      <p class="prose-block">
+        從早期的詞袋統計到現代 Transformer，NLP 的演進核心在於「如何讓電腦從文字中保留語意關聯，並看見足夠長的上下文」。
+      </p>
+
+      <!-- NLP Evolution SVG Schematic -->
+      <div class="pipeline-box" role="region" aria-label="NLP 詞語表示與模型演進示意圖">
+        <svg viewBox="0 0 960 155" width="960" height="155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One-Hot 到 Transformer 的 NLP 演進路徑">
+          <defs>
+            <marker id="arrow-plum" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+            </marker>
+          </defs>
+          <!-- Step 1 -->
+          <rect x="8" y="18" width="165" height="118" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="20" y="42" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">01 · 稀疏編碼</text>
+          <text x="20" y="64" font-family="Noto Serif TC, serif" font-size="15" fill="var(--on-surface)" font-weight="700">One-Hot</text>
+          <text x="20" y="88" font-family="Noto Sans TC, sans-serif" font-size="12" fill="var(--on-surface-variant)">只有 0 與 1 的開關</text>
+          <text x="20" y="108" font-family="Noto Sans TC, sans-serif" font-size="12" fill="var(--error)">缺點：高維稀疏、無語意</text>
+          <line x1="175" y1="77" x2="198" y2="77" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-plum)"/>
+
+          <!-- Step 2 -->
+          <rect x="202" y="18" width="170" height="118" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="214" y="42" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">02 · 統計加權</text>
+          <text x="214" y="64" font-family="Noto Serif TC, serif" font-size="15" fill="var(--on-surface)" font-weight="700">TF-IDF / N-gram</text>
+          <text x="214" y="88" font-family="Noto Sans TC, sans-serif" font-size="12" fill="var(--on-surface-variant)">長文本小心詞頻放大</text>
+          <text x="214" y="108" font-family="Noto Sans TC, sans-serif" font-size="12" fill="var(--on-surface-variant)">N-gram 難抓長距離依賴</text>
+          <line x1="374" y1="77" x2="397" y2="77" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-plum)"/>
+
+          <!-- Step 3 -->
+          <rect x="401" y="18" width="175" height="118" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="413" y="42" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">03 · 靜態稠密向量</text>
+          <text x="413" y="64" font-family="Noto Serif TC, serif" font-size="15" fill="var(--on-surface)" font-weight="700">Word2Vec / GloVe</text>
+          <text x="413" y="88" font-family="Noto Sans TC, sans-serif" font-size="12" fill="var(--on-surface-variant)">預測任務 vs 全域共現</text>
+          <text x="413" y="108" font-family="Noto Sans TC, sans-serif" font-size="12" fill="var(--on-surface-variant)">缺點：固定詞向量難分多義</text>
+          <line x1="578" y1="77" x2="601" y2="77" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-plum)"/>
+
+          <!-- Step 4 -->
+          <rect x="605" y="18" width="168" height="118" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="617" y="42" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">04 · 雙向上下文化</text>
+          <text x="617" y="64" font-family="Noto Serif TC, serif" font-size="15" fill="var(--on-surface)" font-weight="700">BERT (MLM)</text>
+          <text x="617" y="88" font-family="Noto Sans TC, sans-serif" font-size="12" fill="var(--on-surface)">遮罩詞元、看前後文猜詞</text>
+          <text x="617" y="108" font-family="Noto Sans TC, sans-serif" font-size="12" fill="var(--positive)">可分辨水果與手機「蘋果」</text>
+          <line x1="775" y1="77" x2="798" y2="77" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-plum)"/>
+
+          <!-- Step 5 -->
+          <rect x="802" y="18" width="150" height="118" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="814" y="42" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-primary-container)" font-weight="700">05 · 全域關聯整合</text>
+          <text x="814" y="64" font-family="Noto Serif TC, serif" font-size="15" fill="var(--on-primary-container)" font-weight="700">Transformer</text>
+          <text x="814" y="88" font-family="Noto Sans TC, sans-serif" font-size="12" fill="var(--on-primary-container)">Self-Attention + 位置編碼</text>
+          <text x="814" y="108" font-family="Noto Sans TC, sans-serif" font-size="12" fill="var(--on-primary-container)">過度平均加稀疏化約束</text>
+        </svg>
+      </div>
+
+      <div class="card-grid card-wrapper">
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">Word2Vec：CBOW vs. Skip-gram &amp; GloVe</h4>
+            <span class="concept-tag">詞向量</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">定義</span>
+            <span class="concept-val">Word2Vec 為基於局部上下文預測任務的模型；GloVe 則利用語料全域共現統計矩陣學習向量。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">白話解釋</span>
+            <span class="concept-val">CBOW 用周圍詞猜中心詞（訓練快、整體平滑）；<strong>Skip-gram 用中心詞預測周圍詞</strong>，能為低頻「長尾詞」累積更多訓練樣本，品質較優。</span>
+          </div>
+          <div class="concept-example">例子：搜尋引擎有數十億 Token 與大量罕見商品型號，欲保低頻詞品質應選 Skip-gram。</div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">Self-Attention 與注意力稀疏化</h4>
+            <span class="concept-tag">Transformer</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">定義</span>
+            <span class="concept-val">依 Query-Key 關聯計算權重並對 Value 加權整合（標準縮放除以鍵維度平方根），配合位置編碼區分順序。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">白話解釋</span>
+            <span class="concept-val">每個詞直接對照句中其他所有位置，有效捕捉長距離依賴；若注意力分布過度平均（Attention Collapse），應<strong>對權重施加稀疏化約束</strong>，而非換 ReLU 或加雜訊。</span>
+          </div>
+          <div class="concept-example">例子：詢問「交貨日期」時，稀疏約束讓模型聚焦日期片段而不被無關字詞稀釋。</div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">低資源反向翻譯 &amp; 多任務學習權重</h4>
+            <span class="concept-tag">訓練策略</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">定義</span>
+            <span class="concept-val">反向翻譯（Back-Translation）建立偽平行語料；多任務學習共享編碼器與各自輸出頭（Multi-Head Outputs）。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">白話解釋</span>
+            <span class="concept-val">僅 1 萬句少數語料過擬合且不能新增真實資料時，用反向翻譯擴充句對；若同時做 NER 與文件分類卻<strong>一升一降</strong>，先檢查<strong>損失函數權重平衡</strong>避免任務競爭。</span>
+          </div>
+          <div class="concept-example">例子：POS 詞性標註用於資訊擷取前標記名詞動詞；Seq2Seq 最適合翻譯與摘要；CRF 屬鑑別式序列標註。</div>
+        </article>
+      </div>
+
+      <!-- 02-B Computer Vision -->
+      <h3 class="sub-heading"><span class="index-num">02-B</span> 電腦視覺技術與應用（L21102 · 7 題）</h3>
+      <p class="prose-block">
+        電腦視覺考題最常測試「題目要框出來就好，還是要精算像素輪廓？要不要區分同類不同個體？」點擊下方四種視覺任務，直接比對畫面標註粒度的差異。
+      </p>
+
+      <!-- Interactive CV Visualizer -->
+      <div class="cv-stage-grid" role="region" aria-label="電腦視覺四大任務對比互動圖解">
+        <div>
+          <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="切換電腦視覺任務">
+            <button type="button" class="btn is-active" id="cv-btn-det" onclick="setCvMode('det')">物件偵測 Detection</button>
+            <button type="button" class="btn" id="cv-btn-sem" onclick="setCvMode('sem')">語義分割 Semantic</button>
+            <button type="button" class="btn" id="cv-btn-ins" onclick="setCvMode('ins')">實例分割 Instance</button>
+            <button type="button" class="btn" id="cv-btn-pan" onclick="setCvMode('pan')">全景分割 Panoptic</button>
+          </div>
+          <div class="cv-svg-frame">
+            <svg id="cv-svg" viewBox="0 0 460 240" width="460" height="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="道路與行人視覺任務示意圖">
+              <!-- Base scene: Sky, Road, Sidewalk, Two Pedestrians -->
+              <rect id="cv-bg-sky" x="0" y="0" width="460" height="145" fill="var(--surface-container)"/>
+              <rect id="cv-bg-road" x="0" y="145" width="460" height="95" fill="var(--data-context)"/>
+              <line x1="20" y1="192" x2="110" y2="192" stroke="var(--background)" stroke-width="4" stroke-dasharray="18 14"/>
+              <line x1="170" y1="192" x2="290" y2="192" stroke="var(--background)" stroke-width="4" stroke-dasharray="18 14"/>
+              <line x1="340" y1="192" x2="440" y2="192" stroke="var(--background)" stroke-width="4" stroke-dasharray="18 14"/>
+              <!-- Building backdrop -->
+              <rect id="cv-bldg-1" x="28" y="38" width="95" height="107" fill="var(--outline-variant)"/>
+              <rect id="cv-bldg-2" x="335" y="24" width="102" height="121" fill="var(--outline-variant)"/>
+
+              <!-- Pedestrian 1 shape -->
+              <g id="cv-ped-1">
+                <circle cx="178" cy="88" r="14" fill="var(--on-surface-variant)"/>
+                <path d="M158 106 C158 102, 198 102, 198 106 L202 152 L190 152 L188 188 L179 188 L177 152 L175 188 L166 188 L164 152 L154 152 Z" fill="var(--on-surface-variant)"/>
+              </g>
+              <!-- Pedestrian 2 shape -->
+              <g id="cv-ped-2">
+                <circle cx="246" cy="92" r="13" fill="var(--on-surface-variant)"/>
+                <path d="M227 109 C227 105, 265 105, 265 109 L268 152 L257 152 L255 188 L247 188 L245 152 L243 188 L235 188 L233 152 L224 152 Z" fill="var(--on-surface-variant)"/>
+              </g>
+
+              <!-- Overlay Layer: Bounding Boxes (Detection) -->
+              <g id="cv-overlay-det">
+                <rect x="148" y="68" width="60" height="126" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <rect x="148" y="48" width="76" height="20" rx="2" fill="var(--primary)"/>
+                <text x="154" y="62" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-primary)" font-weight="600">行人 0.94</text>
+
+                <rect x="218" y="73" width="56" height="121" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <rect x="218" y="53" width="76" height="20" rx="2" fill="var(--primary)"/>
+                <text x="224" y="67" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-primary)" font-weight="600">行人 0.91</text>
+              </g>
+
+              <!-- Overlay Layer: Semantic (all pedestrians same color, all road same color) -->
+              <g id="cv-overlay-sem" style="display:none;">
+                <rect x="0" y="145" width="460" height="95" fill="var(--data-4)" fill-opacity="0.45"/>
+                <rect x="28" y="38" width="95" height="107" fill="var(--data-3)" fill-opacity="0.45"/>
+                <rect x="335" y="24" width="102" height="121" fill="var(--data-3)" fill-opacity="0.45"/>
+                <circle cx="178" cy="88" r="14" fill="var(--primary)"/>
+                <path d="M158 106 C158 102, 198 102, 198 106 L202 152 L190 152 L188 188 L179 188 L177 152 L175 188 L166 188 L164 152 L154 152 Z" fill="var(--primary)"/>
+                <circle cx="246" cy="92" r="13" fill="var(--primary)"/>
+                <path d="M227 109 C227 105, 265 105, 265 109 L268 152 L257 152 L255 188 L247 188 L245 152 L243 188 L235 188 L233 152 L224 152 Z" fill="var(--primary)"/>
+                <rect x="160" y="198" width="136" height="22" rx="3" fill="var(--secondary)"/>
+                <text x="172" y="213" font-family="Noto Sans TC, sans-serif" font-size="11" fill="var(--on-primary)">兩位行人同色＝不區分個體</text>
+              </g>
+
+              <!-- Overlay Layer: Instance (ped 1 vs ped 2 distinct masks, background ignored) -->
+              <g id="cv-overlay-ins" style="display:none;">
+                <circle cx="178" cy="88" r="14" fill="var(--primary)"/>
+                <path d="M158 106 C158 102, 198 102, 198 106 L202 152 L190 152 L188 188 L179 188 L177 152 L175 188 L166 188 L164 152 L154 152 Z" fill="var(--primary)"/>
+                <rect x="148" y="48" width="58" height="20" rx="2" fill="var(--primary)"/>
+                <text x="154" y="62" font-family="Noto Sans TC, sans-serif" font-size="11" fill="var(--on-primary)" font-weight="600">行人 #1</text>
+
+                <circle cx="246" cy="92" r="13" fill="var(--positive)"/>
+                <path d="M227 109 C227 105, 265 105, 265 109 L268 152 L257 152 L255 188 L247 188 L245 152 L243 188 L235 188 L233 152 L224 152 Z" fill="var(--positive)"/>
+                <rect x="220" y="53" width="58" height="20" rx="2" fill="var(--positive)"/>
+                <text x="226" y="67" font-family="Noto Sans TC, sans-serif" font-size="11" fill="var(--on-primary)" font-weight="600">行人 #2</text>
+              </g>
+
+              <!-- Overlay Layer: Panoptic (background + distinct instances) -->
+              <g id="cv-overlay-pan" style="display:none;">
+                <rect x="0" y="145" width="460" height="95" fill="var(--data-4)" fill-opacity="0.45"/>
+                <rect x="28" y="38" width="95" height="107" fill="var(--data-3)" fill-opacity="0.45"/>
+                <rect x="335" y="24" width="102" height="121" fill="var(--data-3)" fill-opacity="0.45"/>
+                <text x="36" y="95" font-family="Noto Sans TC, sans-serif" font-size="11" fill="var(--on-surface)" font-weight="700">建築(背景)</text>
+                <text x="22" y="222" font-family="Noto Sans TC, sans-serif" font-size="11" fill="var(--on-surface)" font-weight="700">道路(背景語義)</text>
+
+                <circle cx="178" cy="88" r="14" fill="var(--primary)"/>
+                <path d="M158 106 C158 102, 198 102, 198 106 L202 152 L190 152 L188 188 L179 188 L177 152 L175 188 L166 188 L164 152 L154 152 Z" fill="var(--primary)"/>
+                <rect x="148" y="48" width="58" height="20" rx="2" fill="var(--primary)"/>
+                <text x="154" y="62" font-family="Noto Sans TC, sans-serif" font-size="11" fill="var(--on-primary)" font-weight="600">行人 #1</text>
+
+                <circle cx="246" cy="92" r="13" fill="var(--positive)"/>
+                <path d="M227 109 C227 105, 265 105, 265 109 L268 152 L257 152 L255 188 L247 188 L245 152 L243 188 L235 188 L233 152 L224 152 Z" fill="var(--positive)"/>
+                <rect x="220" y="53" width="58" height="20" rx="2" fill="var(--positive)"/>
+                <text x="226" y="67" font-family="Noto Sans TC, sans-serif" font-size="11" fill="var(--on-primary)" font-weight="600">行人 #2</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <span class="cv-info-badge" id="cv-badge">矩形邊界框 Bounding Box</span>
+          <h4 class="cv-info-title" id="cv-title">物件偵測（Object Detection）</h4>
+          <p id="cv-desc" style="margin: 0 0 var(--space-sm);">
+            同時預測物件的「類別」與「矩形框位置」。以 <strong>IoU（交並比）</strong>衡量預測框與真實框的重疊度；當題目要求<strong>提高 IoU 閾值</strong>，代表邊界框定位判定更嚴格，必須更貼合真實框才算偵測成功（mAP 評測基準）。
+          </p>
+          <div class="concept-example" id="cv-example">
+            考題指標：YOLO（單階段快速即時推論） vs. Faster R-CNN（先產生候選區域，再分類修正位置）。若 CNN 要接全連接層分類，中間必須透過 <strong>Flatten</strong> 將特徵圖展平為一維向量。
+          </div>
+        </div>
+      </div>
+
+      <!-- 02-C GenAI & Agents -->
+      <h3 class="sub-heading"><span class="index-num">02-C</span> 生成式 AI、微調策略與 Agentic 系統（L21103 · 8 題）</h3>
+      <p class="prose-block">
+        生成式 AI 考點橫跨三大生成模型底層差異、RAG 檢索瓶頸、GPU 受限時的輕量化微調（LoRA／Prompt Tuning），以及企業導入 AI Agent 時的提示工程與工具驗證流程。
+      </p>
+
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>生成模型架構</th>
+              <th>核心訓練與生成機制</th>
+              <th>優勢與實務風險</th>
+              <th>考題常見對應修正</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>VAE</strong><br>變分自編碼器</td>
+              <td>編碼器學得顯式機率潛在空間，取樣後由解碼器重建資料。</td>
+              <td>適合捕捉整體語意結構與產生虛擬樣本，但生成影像解析度常有限。</td>
+              <td>電信流失模擬、少量虛擬樣本擴增（須驗證下游預測效能）。</td>
+            </tr>
+            <tr>
+              <td><strong>GAN</strong><br>生成對抗網路</td>
+              <td>生成器製作樣本、鑑別器判別真假，透過對抗損失共同優化。</td>
+              <td>生成品質銳利，但訓練不穩定，容易出現「只產同一張臉/同一隻貓」的<strong>模式崩潰</strong>。</td>
+              <td>改採 <strong>WGAN 損失（Wasserstein 距離）</strong>改善訓練穩定性。</td>
+            </tr>
+            <tr>
+              <td><strong>Diffusion Model</strong><br>擴散模型（Stable Diffusion）</td>
+              <td>學習逆轉逐步加噪過程，以條件去雜訊（Conditional Denoising）反覆生成。</td>
+              <td>高保真且兼具穩定與多樣性；4K 產品圖若細節顆粒模糊、只調生成階段。</td>
+              <td><strong>增加取樣步數並選高品質取樣器</strong>；若品牌字或手部出錯，檢視跨模態語意對齊。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid">
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">RAG 檢索增強生成的關鍵瓶頸</h4>
+            <span class="concept-tag">檢索相關性</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">常見誤區</span>
+            <span class="concept-val">以為換上 Faiss 或 ScaNN 近似最近鄰搜尋函式庫就能解決答非所問。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">正解重點</span>
+            <span class="concept-val">索引工具只負責「找得快」，檢索階段最關鍵的挑戰是<strong>避免向量語意相近卻與查詢意圖無實質關聯</strong>的段落混入上下文。</span>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">LLM 微調、LoRA 與災難性遺忘</h4>
+            <span class="concept-tag">PEFT</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">LoRA</span>
+            <span class="concept-val">凍結原模型權重（如 70B），僅訓練低秩分解矩陣，大幅降低 GPU 記憶體並減緩<strong>災難性遺忘（SFT 後忘記原有能力）</strong>。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">Prompt Tuning</span>
+            <span class="concept-val">不改模型參數，只在輸入端學習連續的「軟提示（Soft Prompt）」，與傳統 Fine-Tuning 本質不同。</span>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">提示工程四路徑與自學延伸</h4>
+            <span class="concept-tag">Prompting</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">範例控制</span>
+            <span class="concept-val">表格擷取若用 Zero-Shot 易失準，可改用提供 2–3 組示範的 <strong>Few-Shot</strong>；想維持用詞風格一致且不需新知識可<strong>降低溫度（Temperature）</strong>。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">推理架構</span>
+            <span class="concept-val">單一線性流程（客服退換貨）用 <strong>CoT</strong>；多方案權衡（預算/場地/人力）用 <strong>ToT</strong>；多條件網狀互動（補貨關聯）用 <strong>Graph Prompting</strong>。</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive ReAct Loop Stepper -->
+      <div class="react-stepper" role="region" aria-label="ReAct AI Agent 防幻覺實戰循環">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <div class="dossier-left">
+            <span class="dossier-pill is-accent">互動檢視</span>
+            <span class="dossier-meta">1151 Q16 實戰案例：ReAct Agent 如何避免即時資訊幻覺</span>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 0.94rem;">
+          題目情境：詢問 Agent「台灣目前最大的電動車充電站營運商與充電樁總數」。點擊下方各步驟，觀察錯誤設計與正確防呆的對比。
+        </p>
+        <div class="react-nodes" role="tablist" aria-label="ReAct 步驟">
+          <button type="button" class="react-node is-active" id="react-btn-1" onclick="setReactStep(1)">
+            <span class="react-step-label">STEP 01</span>
+            <span class="react-step-title">System Prompt 規則</span>
+          </button>
+          <button type="button" class="react-node" id="react-btn-2" onclick="setReactStep(2)">
+            <span class="react-step-label">STEP 02</span>
+            <span class="react-step-title">Thought 思考判斷</span>
+          </button>
+          <button type="button" class="react-node" id="react-btn-3" onclick="setReactStep(3)">
+            <span class="react-step-label">STEP 03</span>
+            <span class="react-step-title">Action 工具呼叫</span>
+          </button>
+          <button type="button" class="react-node" id="react-btn-4" onclick="setReactStep(4)">
+            <span class="react-step-label">STEP 04</span>
+            <span class="react-step-title">Solution Graph 對照</span>
+          </button>
+        </div>
+        <div class="react-detail-grid">
+          <div class="react-box is-bad">
+            <strong id="react-bad-title">錯誤示範（導致幻覺）</strong>
+            <p id="react-bad-body" style="margin: var(--space-xs) 0 0;">僅寫「當你知道答案時，直接輸出最終答案」，未規範即時性問題必須強制查證，導致模型憑舊訓練記憶編造「XX 公司 500 樁」。</p>
+          </div>
+          <div class="react-box is-good">
+            <strong id="react-good-title">正確設計（工具查證）</strong>
+            <p id="react-good-body" style="margin: var(--space-xs) 0 0;">System Prompt 明確規定：涉及即時數據、最新排名或變動資訊時，必須先執行 <code>web_search</code> 並依回傳證據回答，禁止臆測。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02-D Multimodal -->
+      <h3 class="sub-heading"><span class="index-num">02-D</span> 多模態人工智慧應用（L21104 · 7 題）</h3>
+      <div class="card-grid">
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">CLIP 圖文對比學習與零樣本分類</h4>
+            <span class="concept-tag">共同嵌入空間</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">機制</span>
+            <span class="concept-val">使用圖像與文字配對資料進行對比學習（拉近正配對、推遠負配對），使圖文向量可直接在共同空間計算語意相似度（相對地，DINO 僅用未標註圖像做自監督）。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">邊界</span>
+            <span class="concept-val">可直接用文字提示完成<strong>零樣本分類</strong>與圖文檢索，但「搜尋既有圖片」與「創作全新圖片」為不同任務，生成新圖仍需擴散或生成架構。</span>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">異質模態架構配置與模態缺失</h4>
+            <span class="concept-tag">醫療多模態</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">標準配置</span>
+            <span class="concept-val">胸腔 X 光影像用 <strong>CNN</strong>、臨床筆記文字用 <strong>Transformer</strong>、心率血氧時序用 <strong>LSTM 或 Temporal CNN</strong>；再透過「跨模態對齊」建立共同語意關聯。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">模態缺失</span>
+            <span class="concept-val">若某模態缺漏，最有效作法是訓練<strong>具備模態缺失感知能力</strong>的模型；若採<strong>晚期融合（Late Fusion）</strong>，則是各模態先獨立預測再整合結果（絕非在輸入階段合併特徵）。</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 03: L212 PLANNING & RISK -->
+    <section id="sec-l212" class="editorial-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 03</span>
+          <span class="dossier-meta">L212 AI 導入評估規劃（共 15 題）</span>
+        </div>
+        <span class="dossier-meta">導入評估 · 架構規劃 · AI 風險管理</span>
+      </div>
+
+      <h2 class="section-heading">技術漂亮不等於商業成功：低延遲管線、Token 成本與四道風險防線</h2>
+      <p class="prose-lead">
+        L212 站在企業顧問與架構師視角出題。最常出現的陷阱是「只看單一離線分數（如 AUC 0.91）就宣布導入成功」，或是「用錯手段處理成本與資安問題」。
+      </p>
+
+      <div class="split-grid is-equal">
+        <div class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">導入評估與規劃四大實戰原則</h4>
+            <span class="concept-tag">L21201 · L21202</span>
+          </div>
+          <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-sm); font-size: 0.94rem;">
+            <li><strong>離線 AUC ≠ 業務成效：</strong>推薦模型 AUC 達 0.91 但點擊率 CTR 略降（3.2% → 3.1%），不可直接宣告成功，也不能盲目立刻退版；必須綜合檢視 CTR、平均訂單金額、85ms 延遲與每月 $12,000 推論費用。</li>
+            <li><strong>100ms 即時推薦服務鏈：</strong>尖峰 3,000 QPS 時，應保留「批次訓練協同過濾＋REST API 即時推論＋Kafka 串流＋Redis／Feature Store 快取」，<strong>務必移除「每次寫入 Data Warehouse 再計算特徵」</strong>的同步瓶頸。</li>
+            <li><strong>RAG 成本對症下藥：</strong>當成本主因是每次 10 塊檢索文件（6,000 tokens）與對話歷史（8,000 tokens）等「輸入端」，應採 <strong>Prompt Caching 重用系統前綴＋對話摘要壓縮</strong>；砍 <code>max_tokens</code> 無法減少輸入費且會截斷回答，Batch API 則不適用即時問答。</li>
+            <li><strong>無 GPU 產線即時檢測：</strong>僅 800 張瑕疵照且須地端 100ms 內推論，應以<strong>預訓練模型進行遷移學習微調＋模型量化（Quantization）或蒸餾</strong>部署地端，而非直接買高階伺服器從零訓練。</li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">漸進式部署與開發工具選型</h4>
+            <span class="concept-tag">導入流程與平台</span>
+          </div>
+          <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-sm); font-size: 0.94rem;">
+            <li><strong>導入四步驟順序：</strong>明確定義目標與 KPI → 蒐集與清理資料 → 評估技術供應商或開源方案 → 建立對話邏輯與應答範本。</li>
+            <li><strong>漸進式部署（Phased Rollout）：</strong>醫院診斷 AI 應先從單一專科（如放射科）或特定病房啟用；若擴量至 30% 發現 P99 延遲超標，即使轉換率略升也應先暫停擴量並排除瓶頸。</li>
+            <li><strong>No-Code / Low-Code / AutoML / Vibe Coding：</strong>AutoML 協助自動化建模（適合缺乏 AI 人才的詐欺初篩）；No-Code 降門檻促進跨部門分析與簡易串接（封閉平台須防廠商鎖定 Vendor Lock-in，且多雲環境須驗證部署限制）；Vibe Coding 以自然語言對話生成原型，上線前必經程式碼審查與安全測試；極低延遲高併發（&lt;50ms、萬筆交易）仍難用 Low-Code 底層優化。</li>
+            <li><strong>TCO 與 Token Economics：</strong>TCO 總體擁有成本須含 API、人力、基礎設施及訓練、整合與資安合規（但節省下來的燃油費屬效益而非直接成本）；Token Economics 只算推理階段輸入／輸出 Token，不含訓練階段 GPU 記憶體成本。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-heading"><span class="index-num">03-B</span> AI 風險管理、合規治理與可解釋性（L21203 · 10 題必考）</h3>
+      <div class="card-grid">
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">對抗樣本與提示詞注入防禦</h4>
+            <span class="concept-tag">模型安全</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">對抗攻擊</span>
+            <span class="concept-val">駭客微調輸入特徵欺騙風控模型，須靠<strong>異常輸入前處理、對抗樣本訓練、推論後規則引擎</strong>；「強化網路防火牆」只擋未授權連線，無法解決模型脆弱性。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">Prompt Injection</span>
+            <span class="concept-val">分為直接覆蓋指令與隱藏在外部網頁的「間接提示注入」。須採多層防禦：輸入驗證、輸出行為監控（Guardrails）、系統提示保護與最小權限控管。</span>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">隱私保護、授權與不可否認性</h4>
+            <span class="concept-tag">資安合規</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">醫療合規</span>
+            <span class="concept-val">遵守 HIPAA 資料不出院限制又想借重雲端算力時，採用<strong>聯邦學習（Federated Learning）</strong>：院內訓練、僅傳模型更新至雲端聚合（AES 加密上傳後在雲端解密仍算資料離院）。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">法遵證據</span>
+            <span class="concept-val">防著作權侵權須從源頭落實<strong>訓練資料篩選與授權驗證</strong>（差分隱私與浮水印無法取代授權）；金融業要求「不可否認性」，須為每筆推論輸入輸出記錄<strong>加密雜湊（Hash）＋數位簽章</strong>。</span>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">台灣法規對接與 AI 評測指標</h4>
+            <span class="concept-tag">法規盤點</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">法規要點</span>
+            <span class="concept-val">《人工智慧基本法》「創新實驗環境」參考歐盟<strong>監理沙盒（Regulatory Sandbox）</strong>；《金融機構運用 AI 作業規範》須揭露用途範圍、是否 AI 自動完成、人工複核／替代方案，<strong>無須揭露模型原始碼或每日公布運作</strong>。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">評測項目</span>
+            <span class="concept-val">數發部 AI 評測中心注重當責性、可靠性、隱私及資安、公平性等；「互動性」、「效率性」、「資料複雜性」不屬於安全／生成式 AI 評測項目。</span>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">可解釋性 XAI 與人機監督機制</h4>
+            <span class="concept-tag">SHAP · Grad-CAM</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">監督層級</span>
+            <span class="concept-val">高風險醫療決策應採 <strong>HITL（人在迴圈內）</strong>由醫師最終審核；日常運行監督且可隨時介入修正屬 <strong>HOTL（人在迴圈上）</strong>。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">XAI 選型</span>
+            <span class="concept-val">表格特徵貢獻用 <strong>SHAP</strong>（對單一申請人相對於基準值的推移量，負值表示往負方向貢獻，非代表不重要）；CNN 影像需在 200ms 內產出像素關注熱區且不重複取樣，首選 <strong>Grad-CAM</strong>（優於 LIME／Kernel SHAP）。</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 04: L213 DATA PREP & DEPLOYMENT -->
+    <section id="sec-l213" class="editorial-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill is-accent">SECTION 04</span>
+          <span class="dossier-meta">L213 AI 技術應用與系統部署（共 47 題 · 全科最高佔比）</span>
+        </div>
+        <span class="dossier-meta">數據準備 · 模型選擇 · 系統集成 · MLOps 監控</span>
+      </div>
+
+      <h2 class="section-heading">從 300 維詛咒到線上模型衰退：決定系統能否長期運作的工程實務</h2>
+      <p class="prose-lead">
+        佔了將近半張考卷的 L213，聚焦兩個關鍵時期：模型訓練前的<strong>「數據準備與架構選型」</strong>，以及上線後的<strong>「多代理協作與 MLOps 漂移監控」</strong>。
+      </p>
+
+      <div class="card-grid">
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">高維度詛咒與異質特徵融合</h4>
+            <span class="concept-tag">數據準備</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">維度詛咒</span>
+            <span class="concept-val">當資料達 300 維以上時，高維空間中資料點距離趨於相近，導致 <strong>DBSCAN 等依賴距離密度的分群演算法失效</strong>。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">分層融合</span>
+            <span class="concept-val">整合「基因數值＋病歷文本」時，應採分層策略：先對基因做<strong>特徵選擇</strong>、對文本做語意嵌入表示，最後再進行<strong>特徵融合（Feature Fusion）</strong>，而非直接混成單一矩陣跑 PCA。</span>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">少樣本、合成資料與類別不平衡</h4>
+            <span class="concept-tag">資料擴充</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">遷移學習</span>
+            <span class="concept-val">10 類零件每類僅 50 張圖時，從頭訓練 ViT 或複製貼上都會失敗，應選用<strong>大型資料集預訓練的 CNN 進行遷移學習微調</strong>。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">合成與平衡</span>
+            <span class="concept-val">惡劣天氣自駕場景可用<strong>合成資料</strong>控制條件擴充並提升泛化（不能完全取代真實資料）；少數類過採樣如 <strong>SMOTE</strong> 僅能在訓練集內插值生成，嚴禁跨入驗證／測試集。</span>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">增量學習與生成／鑑別路線比較</h4>
+            <span class="concept-tag">模型選擇</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">增量學習</span>
+            <span class="concept-val">廣告點擊率（CTR）系統每天新增數百個行為特徵，每週全量重訓會造成模型過期，應採<strong>增量學習（Incremental Learning）</strong>隨新資料逐步更新並適應新特徵。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">路線比較</span>
+            <span class="concept-val">面對有限標註（2,000 筆郵件），區分「生成式（VAE 潛在空間＋分類器）」與「鑑別式（BERT 直接監督分類）」應以受控實驗比較兩者在資料效率與泛化能力上的差異。</span>
+          </div>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-header">
+            <h4 class="concept-name">多代理容錯、MCP 與 Prompt Chaining</h4>
+            <span class="concept-tag">系統集成</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">容錯機制</span>
+            <span class="concept-val">Multi-Agent 中若 Worker Agent 回傳品質不佳，<strong>Orchestrator 應具備結果評估能力，觸發重試（Retry）或重新分配給其他 Worker</strong>，並記錄失敗原因。</span>
+          </div>
+          <div class="concept-row">
+            <span class="concept-key">協議與護欄</span>
+            <span class="concept-val"><strong>RAG</strong> 偏重擴展外部知識庫內容，<strong>MCP（Model Context Protocol）</strong>則著重動態工具與 API 呼叫的標準化整合；使用 Prompt Chaining 串接多步驟時，各中間步驟須設<strong>輸出驗證與 Guardrails</strong>，防止誤差逐級放大。</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="aside-box">
+        <p class="aside-title">MLOps 線上衰退雙殺：資料漂移（Data Drift）vs. 概念漂移（Concept Drift）</p>
+        <p>
+          模型上線後「程式沒報錯、系統正常運行，但準確率悄悄下滑」是最常見的 MLOps 考題。<strong>資料漂移</strong>是指實際輸入特徵的統計分布隨時間偏離訓練集（例如可使用 <strong>VAE 監控潛在空間分布</strong>主動預警）；<strong>概念漂移</strong>則是特徵與目標標籤之間的對應關係改變了（例如「深夜交易」過去常代表盜刷異常，後來成為一般消費常態）。兩者都必須在 MLOps 流程建立持續監測與預警機制，而不是調整隨機種子或做模型量化。
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 05: INTERACTIVE CHEAT SHEET & CONFUSABLE PAIRS -->
+    <section id="sec-cheatsheet" class="editorial-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">SECTION 05</span>
+          <span class="dossier-meta">考前速背與極易混淆概念辨析</span>
+        </div>
+        <span class="dossier-meta">即時關鍵詞檢索 · 8 大必考辨析</span>
+      </div>
+
+      <h2 class="section-heading">看到題目關鍵詞，立刻反應對應機制：互動速背索引表</h2>
+      <p class="prose-lead">
+        整理講義高頻「題目關鍵詞 → 看到就想到」對照庫。考前可使用下方分類篩選或直接輸入關鍵字（如 <code>LoRA</code>、<code>CLIP</code>、<code>分割</code>、<code>漂移</code>、<code>RAG</code>）快速抽檢。
+      </p>
+
+      <div class="filter-toolbar" role="region" aria-label="速背表搜尋與篩選工具">
+        <div class="search-row">
+          <div class="input-group">
+            <label class="input-label" for="cheat-search">
+              <i data-lucide="search" width="15" height="15" aria-hidden="true"></i>
+              搜尋題目關鍵詞或核心概念
+            </label>
+            <input type="text" id="cheat-search" class="text-input" placeholder="例如：LoRA、語義分割、WGAN、SHAP、RAG、漂移…" oninput="filterCheatSheet()">
+          </div>
+          <span class="cheat-count" id="cheat-count">顯示 32 / 32 筆重點</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="依子領域篩選速背重點">
+          <button type="button" class="btn is-active" onclick="setCheatCategory('all', this)">全部重點</button>
+          <button type="button" class="btn" onclick="setCheatCategory('NLP', this)">L21101 NLP</button>
+          <button type="button" class="btn" onclick="setCheatCategory('CV', this)">L21102 電腦視覺</button>
+          <button type="button" class="btn" onclick="setCheatCategory('GenAI', this)">L21103 生成式與 Agent</button>
+          <button type="button" class="btn" onclick="setCheatCategory('Multimodal', this)">L21104 多模態</button>
+          <button type="button" class="btn" onclick="setCheatCategory('PlanRisk', this)">L212 導入與風險</button>
+          <button type="button" class="btn" onclick="setCheatCategory('DataOps', this)">L213 數據與部署</button>
+        </div>
+      </div>
+
+      <div class="cheat-grid" id="cheat-grid"></div>
+      <div class="empty-state" id="cheat-empty">
+        <p style="margin: 0 0 var(--space-md);">找不到符合「<span id="cheat-empty-query"></span>」的關鍵詞整理。試著縮短關鍵字或切換回全部重點。</p>
+        <button type="button" class="btn is-primary" onclick="resetCheatFilter()">顯示全部重點</button>
+      </div>
+
+      <h3 class="sub-heading"><span class="index-num">辨析</span> 考場最易混淆的 8 組相似名詞對照</h3>
+      <div class="diff-grid">
+        <article class="diff-card">
+          <h4 class="diff-title">1. LoRA vs. 剪枝（Pruning）vs. 知識蒸餾</h4>
+          <p class="diff-body"><strong>LoRA</strong> 是凍結主權重、訓練少量低秩更新矩陣以省微調記憶體；<strong>剪枝</strong>是移除不重要的權重或通道；<strong>蒸餾</strong>是由大教師模型指導小學生模型。三者機制完全不同，不可張冠李戴。</p>
+        </article>
+        <article class="diff-card">
+          <h4 class="diff-title">2. 多頭注意力 vs. 多任務輸出頭（Heads）</h4>
+          <p class="diff-body"><strong>多頭注意力</strong>是在編碼／表示層中平行學習多種序列關聯；<strong>多任務輸出頭</strong>是在共享主幹之後，各自接上負責不同任務（如 NER 頭＋文件分類頭）的輸出層。看到 Head 先判斷位置。</p>
+        </article>
+        <article class="diff-card">
+          <h4 class="diff-title">3. 卷積（Convolution）vs. 自注意力（Self-Attention）</h4>
+          <p class="diff-body"><strong>卷積</strong>以固定局部濾波器滑動擷取局部模式（邊緣、紋理）；<strong>自注意力</strong>依內容關聯整合整段序列任意位置的資訊，才能有效處理長距離依賴。</p>
+        </article>
+        <article class="diff-card">
+          <h4 class="diff-title">4. 雙向上下文（BERT）vs. 自迴歸（GPT）</h4>
+          <p class="diff-body"><strong>BERT (MLM)</strong> 遮罩部分詞元，同時看前後雙向上下文來猜原詞；典型<strong>自迴歸生成</strong>僅依先前已出現的詞元從左到右逐步預測下一個詞元。</p>
+        </article>
+        <article class="diff-card">
+          <h4 class="diff-title">5. 稀疏注意力 vs. LoRA</h4>
+          <p class="diff-body"><strong>稀疏注意力</strong>限制每個詞只關注部分位置，減少長序列注意力計算；<strong>LoRA</strong> 則是以低秩參數進行模型微調適應。兩者不能視為同一種壓縮方案。</p>
+        </article>
+        <article class="diff-card">
+          <h4 class="diff-title">6. Faiss／ScaNN vs. 嵌入模型（Embedding Model）</h4>
+          <p class="diff-body"><strong>嵌入模型</strong>負責將文本轉為向量並決定語意表達品質；<strong>Faiss／ScaNN</strong> 是協助快速做近似最近鄰檢索的索引工具。檢索「答非所問」換搜尋庫往往不夠，需檢視嵌入與分段相關性。</p>
+        </article>
+        <article class="diff-card">
+          <h4 class="diff-title">7. 邊界框（Bounding Box）vs. 像素遮罩（Mask）</h4>
+          <p class="diff-body"><strong>Bounding Box</strong> 只給矩形大概範圍，無法用於精算不規則貨箱或煙霧的實際面積；需要精細輪廓與面積計算必須使用像素級<strong>影像分割／實例分割遮罩</strong>。</p>
+        </article>
+        <article class="diff-card">
+          <h4 class="diff-title">8. 早期融合 vs. 特徵融合 vs. 晚期融合</h4>
+          <p class="diff-body">分別發生在合併原始輸入、合併中間特徵、合併各模態獨立預測分數。<strong>晚期融合</strong>在單一模態品質較差時抗干擾力較佳，但它不是在輸入階段合併特徵。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 06: INTERACTIVE SCENARIO QUIZ -->
+    <section id="sec-quiz" class="editorial-section reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill is-accent">SECTION 06</span>
+          <span class="dossier-meta">情境演練與高頻陷阱實戰測驗</span>
+        </div>
+        <span class="dossier-meta">6 題綜合診斷 · 即時解析回饋</span>
+      </div>
+
+      <h2 class="section-heading">把觀念放進真實考場情境：6 題即時診斷測驗</h2>
+      <p class="prose-lead">
+        精選講義「情境演練」與 1142／1151 高頻易錯情境。點選選項後將立即顯示正確判斷重點與陷阱拆解。
+      </p>
+
+      <div class="quiz-shell">
+        <div class="quiz-header">
+          <div class="quiz-score-pill" id="quiz-score-display">作答進度：0 / 6 題｜答對 0 題</div>
+          <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">重設測驗</button>
+        </div>
+        <div class="quiz-list" id="quiz-list"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="article-footer">
+      <div>
+        <strong>資料來源：</strong>iPAS 中級 AI 應用規劃師 第一科 L21「人工智慧技術應用與規劃」課程講義（彭開琼博士授課，涵蓋 1142 與 1151 屆考題及自學考題精要）。
+      </div>
+      <div>
+        編排與互動整理：一頁式備考指南（繁體中文 · 臺灣用語）
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. DESIGN TOKENS FOR CHART.JS (Read from CSS :root tokens)
+    // =========================================================
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // =========================================================
+    // 2. READING PROGRESS BAR & SCROLL REVEAL
+    // =========================================================
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        bar.style.width = '100%';
+        return;
+      }
+      const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    // =========================================================
+    // 3. EXAM WEIGHTING CHART (SECTION 01)
+    // =========================================================
+    const examLabels = [
+      `L21301 數據準備與模型選擇`,
+      `L21302 系統集成與部署`,
+      `L21101 自然語言處理`,
+      `L21203 AI 風險管理`,
+      `L21103 生成式 AI 應用`,
+      `L21102 電腦視覺應用`,
+      `L21104 多模態 AI 應用`,
+      `L21202 AI 導入規劃`,
+      `L21201 AI 導入評估`
+    ];
+    const exam1142 = [15, 8, 11, 4, 4, 3, 4, 1, 0];
+    const exam1151 = [11, 13, 5, 6, 4, 4, 3, 3, 1];
+    const examTotal = [26, 21, 16, 10, 8, 7, 7, 4, 1];
+
+    let examChartInstance = null;
+
+    function initExamChart() {
+      const canvas = document.getElementById('examChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const cPrimary = getToken('--data-1');
+      const cSlate = getToken('--data-2');
+      const cInk = getToken('--on-surface');
+      const cMuted = getToken('--on-surface-variant');
+      const cGrid = getToken('--outline-variant');
+      const cOnPrimary = getToken('--on-primary');
+
+      examChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: examLabels,
+          datasets: [
+            {
+              label: `兩屆合計題數`,
+              data: examTotal,
+              backgroundColor: examTotal.map(function (v) { return v >= 10 ? cPrimary : cSlate; }),
+              borderRadius: 4,
+              barPercentage: 0.68
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false,
+              labels: { color: cInk, font: { family: `'Noto Sans TC', sans-serif`, size: 12 } }
+            },
+            tooltip: {
+              backgroundColor: cSlate,
+              titleColor: cOnPrimary,
+              bodyColor: cOnPrimary,
+              padding: 10,
+              callbacks: {
+                label: function (ctx) {
+                  return ctx.dataset.label + `：` + ctx.parsed.x + ` 題`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              suggestedMax: 28,
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                font: { family: `'Geist Mono', monospace`, size: 11 }
+              },
+              title: {
+                display: true,
+                text: `題數`,
+                color: cMuted,
+                font: { family: `'Noto Sans TC', sans-serif`, size: 12 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: cInk,
+                font: { family: `'Noto Sans TC', sans-serif`, size: 12, weight: '500' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setChartMode(mode) {
+      const btnTotal = document.getElementById('btn-chart-total');
+      const btnCompare = document.getElementById('btn-chart-compare');
+      const subText = document.getElementById('chart-subtitle-text');
+      if (!examChartInstance) return;
+
+      const cPrimary = getToken('--data-1');
+      const cSlate = getToken('--data-2');
+
+      if (mode === 'compare') {
+        if (btnTotal) btnTotal.classList.remove('is-active');
+        if (btnCompare) btnCompare.classList.add('is-active');
+        if (subText) subText.textContent = `1142 屆（深紫灰）vs. 1151 屆（玫紅）題數消長對比`;
+
+        examChartInstance.data.datasets = [
+          {
+            label: `1142 屆`,
+            data: exam1142,
+            backgroundColor: cSlate,
+            borderRadius: 3,
+            barPercentage: 0.78
+          },
+          {
+            label: `1151 屆`,
+            data: exam1151,
+            backgroundColor: cPrimary,
+            borderRadius: 3,
+            barPercentage: 0.78
+          }
+        ];
+        examChartInstance.options.plugins.legend.display = true;
+        examChartInstance.options.scales.x.suggestedMax = 16;
+      } else {
+        if (btnCompare) btnCompare.classList.remove('is-active');
+        if (btnTotal) btnTotal.classList.add('is-active');
+        if (subText) subText.textContent = `兩屆合計題數（總計 100 題，每屆 50 題）`;
+
+        examChartInstance.data.datasets = [
+          {
+            label: `兩屆合計題數`,
+            data: examTotal,
+            backgroundColor: examTotal.map(function (v) { return v >= 10 ? cPrimary : cSlate; }),
+            borderRadius: 4,
+            barPercentage: 0.68
+          }
+        ];
+        examChartInstance.options.plugins.legend.display = false;
+        examChartInstance.options.scales.x.suggestedMax = 28;
+      }
+      examChartInstance.update();
+    }
+
+    // =========================================================
+    // 4. COMPUTER VISION INTERACTIVE DIAGRAM (SECTION 02-B)
+    // =========================================================
+    const cvData = {
+      det: {
+        badge: `矩形邊界框 Bounding Box`,
+        title: `物件偵測（Object Detection）`,
+        desc: `同時預測物件的「類別」與「矩形框位置」。以 <strong>IoU（交並比）</strong>衡量預測框與真實框的重疊度；當題目要求<strong>提高 IoU 閾值</strong>，代表邊界框定位判定更嚴格，必須更貼合真實框才算偵測成功。`,
+        example: `考題指標：YOLO（單階段快速即時推論） vs. Faster R-CNN（先產生候選區域，再分類修正位置）。若 CNN 要接全連接層分類，中間必須透過 <strong>Flatten</strong> 將特徵圖展平為一維向量。`
+      },
+      sem: {
+        badge: `像素級分類 · 不分個體`,
+        title: `語義分割（Semantic Segmentation）`,
+        desc: `為影像中「每一個像素」指定語義類別（如道路、建築、行人），但<strong>同一類別中的不同物件個體會使用同一種標記</strong>，無法分辨兩名相鄰行人誰是誰。`,
+        example: `考題應用：環保局空拍煙霧面積精算、智慧城市統計道路／人行道／綠地受損面積；無法區分拿相同商品的不同顧客。`
+      },
+      ins: {
+        badge: `像素級遮罩 · 區分同類個體`,
+        title: `實例分割（Instance Segmentation）`,
+        desc: `不只描出物件的精細像素級輪廓（Pixel-level Mask），還能為同類的不同個體建立<strong>各自獨立的遮罩</strong>（例如清楚區分畫面中的「行人 #1」與「行人 #2」）。`,
+        example: `考題應用：大型超市防損系統追蹤不同顧客各自手持的購物籃與相同商品，或倉庫精算每個獨立貨箱的實際面積。`
+      },
+      pan: {
+        badge: `語義 ＋ 實例整合標記`,
+        title: `全景分割（Panoptic Segmentation）`,
+        desc: `結合語義分割與實例分割：背景區域（不可數的道路、建築、天空）給予語義類別標記，同時可數的前景物件（如多位行人、車輛）再各自賦予獨立的個體編號。`,
+        example: `考題應用：自駕車感知系統需同時辨識每個像素的道路建築類別，並獨立追蹤每一位相鄰行人的位置與輪廓。`
+      }
+    };
+
+    function setCvMode(mode) {
+      const modes = ['det', 'sem', 'ins', 'pan'];
+      modes.forEach(function (m) {
+        const btn = document.getElementById('cv-btn-' + m);
+        const layer = document.getElementById('cv-overlay-' + m);
+        if (btn) btn.classList.toggle('is-active', m === mode);
+        if (layer) layer.style.display = (m === mode) ? 'block' : 'none';
+      });
+
+      const info = cvData[mode];
+      if (!info) return;
+      const badgeEl = document.getElementById('cv-badge');
+      const titleEl = document.getElementById('cv-title');
+      const descEl = document.getElementById('cv-desc');
+      const exEl = document.getElementById('cv-example');
+      if (badgeEl) badgeEl.textContent = info.badge;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.innerHTML = info.desc;
+      if (exEl) exEl.innerHTML = info.example;
+    }
+
+    // =========================================================
+    // 5. REACT AGENT STEPPER (SECTION 02-C)
+    // =========================================================
+    const reactSteps = {
+      1: {
+        badTitle: `錯誤示範（System Prompt 漏洞）`,
+        badBody: `僅寫「當你知道答案時，直接輸出最終答案」，未規範即時性問題必須強制查證，導致模型在第一輪就跳過工具，直接憑舊訓練記憶編造「XX 公司 500 樁」。`,
+        goodTitle: `正確設計（強制工具驗證規則）`,
+        goodBody: `System Prompt 應明確規定：涉及即時數據、最新排名或變動資訊時，嚴禁依賴預訓練記憶作答，必須先執行 web_search 取得佐證後再生成回覆。`
+      },
+      2: {
+        badTitle: `錯誤示範（Thought 過早自信）`,
+        badBody: `Agent 在 Thought 步驟誤判「我已經知道台灣電動車市場概況，不需搜尋」，這是典型缺乏邊界意識的過度自信（Overconfidence），也是產生幻覺的起點。`,
+        goodTitle: `正確設計（Thought 辨識即時性缺口）`,
+        goodBody: `Thought 應先判斷問題包含「目前最大」等時變詞彙，進而規劃需要透過工具取得最新市場統計數據。`
+      },
+      3: {
+        badTitle: `錯誤示範（Action: 無／或一次盲叫全部工具）`,
+        badBody: `有人誤以為 ReAct 該移除 Thought 省 Token，或第一輪把 calculator、get_current_date 等所有工具一次全呼叫，這兩者都破壞了按觀察動態決策的核心價值。`,
+        goodTitle: `正確設計（Thought → Action → Observation 循環）`,
+        goodBody: `先呼叫 web_search(query)，必要時再用 get_webpage(url) 讀內文與 get_current_date() 確認年份，觀察回傳結果不足時再調整查詢策略。`
+      },
+      4: {
+        badTitle: `常見混淆（把 Solution Graph 當知識庫）`,
+        badBody: `誤以為「解決方案圖（Solution Graph）」與「知識圖（Knowledge Graph）」可互換，或認為有了解決方案圖模型就不再需要推理與驗證。`,
+        goodTitle: `正確區分（動態規劃 DAG vs. 長期知識庫）`,
+        goodBody: `Solution Graph 是針對「單次任務」由 LLM 輔助產生的步驟依賴有向無環圖（DAG），引導分段驗證降幻覺；Knowledge Graph 則是長期保存供跨任務查詢的實體知識庫。`
+      }
+    };
+
+    function setReactStep(step) {
+      [1, 2, 3, 4].forEach(function (n) {
+        const btn = document.getElementById('react-btn-' + n);
+        if (btn) btn.classList.toggle('is-active', n === step);
+      });
+      const data = reactSteps[step];
+      if (!data) return;
+      const bt = document.getElementById('react-bad-title');
+      const bb = document.getElementById('react-bad-body');
+      const gt = document.getElementById('react-good-title');
+      const gb = document.getElementById('react-good-body');
+      if (bt) bt.textContent = data.badTitle;
+      if (bb) bb.textContent = data.badBody;
+      if (gt) gt.textContent = data.goodTitle;
+      if (gb) gb.textContent = data.goodBody;
+    }
+
+    // =========================================================
+    // 6. SEARCHABLE CHEAT SHEET (SECTION 05)
+    // =========================================================
+    const cheatData = [
+      { cat: `NLP`, kw: `評論滿意度、正負面情緒`, ans: `情感分析（Sentiment Analysis）：辨識文本中所表達的情感與態度傾向。` },
+      { cat: `NLP`, kw: `Transformer、長距離語境依賴`, ans: `自注意力（Self-Attention）：讓每個詞元依關聯程度與其他所有位置建立權重連結，有效整合長距離上下文。` },
+      { cat: `NLP`, kw: `BERT、遮蔽部分詞元`, ans: `遮罩語言模型（MLM）：隨機遮蔽輸入序列部分詞元，利用雙向上下文預測被遮蔽的原始內容。` },
+      { cat: `NLP`, kw: `Word2Vec 與 GloVe 差異`, ans: `Word2Vec 是基於局部上下文預測任務的模型；GloVe 則是基於全域詞共現統計矩陣學習詞向量。` },
+      { cat: `NLP`, kw: `長文本、TF-IDF 詞頻偏高`, ans: `檢查詞頻與文件長度正規化；長文本中的詞頻偏高容易導致常見詞權重被過度放大。` },
+      { cat: `NLP`, kw: `N-gram、整句不連貫`, ans: `僅依賴固定長度的前序詞做機率估計，難以捕捉長距離語意依賴關係。` },
+      { cat: `NLP`, kw: `注意力分布過於平均（Attention Collapse）`, ans: `對注意力權重施加「稀疏化約束（Sparsity Constraint）」，強化關鍵資訊聚焦；非改用 ReLU 或加高斯雜訊。` },
+      { cat: `NLP`, kw: `低資源語言、沒有新增真實語料`, ans: `反向翻譯（Back-Translation）：生成額外偽平行語料，在不新增真實資料下擴充句對變化、改善過擬合。` },
+      { cat: `NLP`, kw: `罕見詞、長尾詞、CBOW vs Skip-gram`, ans: `CBOW 訓練較快、整體語意平滑；Skip-gram 以中心詞預測周圍詞，對低頻長尾詞累積更多樣本、向量品質較優。` },
+      { cat: `NLP`, kw: `多任務學習一升一降（NER vs 分類）`, ans: `先檢查各任務損失函數（Loss Function）的權重平衡，避免任務間競爭；而非否定 Transformer 支援多任務輸出頭。` },
+      { cat: `NLP`, kw: `One-Hot 維度大、缺少語意`, ans: `改用 Word2Vec 低維稠密向量，降低維度同時保留詞語間的語意結構關聯。` },
+      { cat: `NLP`, kw: `POS Tagging、資訊擷取前處理`, ans: `詞性標註：為每個詞語標記名詞、動詞、形容詞等語法類別。` },
+      { cat: `CV`, kw: `IoU 閾值提高`, ans: `邊界框定位判定更嚴格，要求預測邊界框與真實邊界框具備更高的重疊程度。` },
+      { cat: `CV`, kw: `Softmax 與 Max-Pooling`, ans: `Softmax 保留全部輸入比例（總和為 1）；Max-Pooling 僅保留局部區域最大值以縮小特徵圖。` },
+      { cat: `CV`, kw: `不同顧客拿相同商品、逐像素遮罩`, ans: `實例分割（Instance Segmentation）：不只畫出精細 Pixel-level Mask，也為同類不同物件建立獨立遮罩。` },
+      { cat: `CV`, kw: `YOLO 與 Faster R-CNN`, ans: `YOLO 為單階段直接預測位置與類別；Faster R-CNN 為兩階段架構，先產生候選區域再進行分類與修正。` },
+      { cat: `CV`, kw: `CNN 特徵圖接全連結層`, ans: `在卷積輸出與全連結層之間使用 Flatten，將多維特徵圖展平成一維向量。` },
+      { cat: `GenAI`, kw: `RAG 檢索結果看似相近卻答非所問`, ans: `檢索階段關鍵挑戰在於「檢索相關性」：向量語意相似不保證符合查詢意圖（Faiss／ScaNN 只負責快速索引）。` },
+      { cat: `GenAI`, kw: `GAN 生成過度相似、模式崩潰`, ans: `採用 Wasserstein 距離（WGAN 損失）替代原始 GAN 損失函數，以改善訓練穩定性與多樣性。` },
+      { cat: `GenAI`, kw: `Stable Diffusion 細節模糊、只調生成階段`, ans: `增加取樣步數（Sampling Steps）並選擇高品質取樣器，強化細節與紋理還原度。` },
+      { cat: `GenAI`, kw: `GPU 記憶體不足、凍結原模型（70B）`, ans: `採用 LoRA（低秩適應）：凍結原始預訓練權重，僅訓練少量低秩矩陣，大幅降低記憶體與參數量。` },
+      { cat: `GenAI`, kw: `SFT 監督微調後忘記原有能力`, ans: `災難性遺忘：凍結大部分原參數、僅更新少量新增模組（如 LoRA 層）並控制更新範圍，減少舊知識干擾。` },
+      { cat: `GenAI`, kw: `ReAct、即時資訊卻未查證`, ans: `System Prompt 須明確規定即時性問題先執行 web_search 查證再作答，避免依賴既有記憶產生幻覺。` },
+      { cat: `Multimodal`, kw: `CLIP、文字提示辨識、零樣本分類`, ans: `圖文對比學習建立共同嵌入空間（Shared Embedding Space），直接以語意相似度進行零樣本分類。` },
+      { cat: `Multimodal`, kw: `影像＋文字＋時序資料`, ans: `影像用 CNN、文字用 Transformer、時序資料用 LSTM 或 Temporal CNN；再進行跨模態對齊。` },
+      { cat: `Multimodal`, kw: `晚期融合（Late Fusion）、某模態品質差`, ans: `各模態先獨立模型預測，再於決策層加權整合結果；並非在輸入階段合併特徵。` },
+      { cat: `PlanRisk`, kw: `AUC 高（0.91）但 CTR 下降`, ans: `不能只看離線指標 AUC 宣稱成功，須結合線上業務指標（CTR、訂單金額）、延遲與推論成本全面評估。` },
+      { cat: `PlanRisk`, kw: `即時推薦 <100ms、Kafka／Redis／倉儲`, ans: `保留批次訓練＋REST API＋Kafka＋Redis／Feature Store；移除「先寫入資料倉儲再算即時特徵」的延遲瓶頸。` },
+      { cat: `PlanRisk`, kw: `RAG 成本高於輸入端（文件＋對話歷史）`, ans: `對 System Prompt 啟用 Prompt Caching，並對對話歷史做摘要壓縮；不要單純砍輸出 max_tokens。` },
+      { cat: `PlanRisk`, kw: `對抗樣本 vs. 網路防火牆`, ans: `防火牆只阻擋未授權連線；防禦對抗樣本須靠輸入異常過濾、對抗訓練與規則引擎。` },
+      { cat: `PlanRisk`, kw: `醫療混合雲、HIPAA 資料不出院`, ans: `採用聯邦學習（Federated Learning）於院內訓練，僅傳送模型更新至雲端聚合，原始資料不外流。` },
+      { cat: `DataOps`, kw: `線上準確率漸降但系統未報錯`, ans: `建立即時資料漂移（Data Drift）與概念漂移（Concept Drift）監測機制（如以 VAE 監控潛在空間分布）。` }
+    ];
+
+    let activeCheatCategory = 'all';
+
+    function renderCheatSheet() {
+      const grid = document.getElementById('cheat-grid');
+      const countEl = document.getElementById('cheat-count');
+      const emptyEl = document.getElementById('cheat-empty');
+      const emptyQ = document.getElementById('cheat-empty-query');
+      const searchInput = document.getElementById('cheat-search');
+      if (!grid) return;
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      const filtered = cheatData.filter(function (item) {
+        const matchCat = (activeCheatCategory === 'all') || (item.cat === activeCheatCategory);
+        const matchText = !query || item.kw.toLowerCase().indexOf(query) !== -1 || item.ans.toLowerCase().indexOf(query) !== -1;
+        return matchCat && matchText;
+      });
+
+      grid.innerHTML = filtered.map(function (item) {
+        return `<article class="cheat-item">
+          <div class="cheat-item-top">
+            <span class="cheat-kw">${item.kw}</span>
+            <span class="cheat-cat">${item.cat}</span>
+          </div>
+          <p class="cheat-ans">${item.ans}</p>
+        </article>`;
+      }).join('');
+
+      if (countEl) {
+        countEl.textContent = `顯示 ` + filtered.length + ` / ` + cheatData.length + ` 筆重點`;
+      }
+      if (emptyEl) {
+        emptyEl.style.display = filtered.length === 0 ? 'block' : 'none';
+      }
+      if (emptyQ) {
+        emptyQ.textContent = searchInput ? searchInput.value.trim() : '';
+      }
+    }
+
+    function setCheatCategory(cat, btnEl) {
+      activeCheatCategory = cat;
+      const toolbar = btnEl ? btnEl.closest('.btn-row') : null;
+      if (toolbar) {
+        toolbar.querySelectorAll('.btn').forEach(function (b) { b.classList.remove('is-active'); });
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+      renderCheatSheet();
+    }
+
+    function filterCheatSheet() {
+      renderCheatSheet();
+    }
+
+    function resetCheatFilter() {
+      const searchInput = document.getElementById('cheat-search');
+      if (searchInput) searchInput.value = '';
+      activeCheatCategory = 'all';
+      const firstBtn = document.querySelector('.filter-toolbar .btn-row .btn');
+      if (firstBtn) {
+        setCheatCategory('all', firstBtn);
+      } else {
+        renderCheatSheet();
+      }
+    }
+
+    // =========================================================
+    // 7. INTERACTIVE SCENARIO QUIZ (SECTION 06)
+    // =========================================================
+    const quizData = [
+      {
+        tag: `L21101 · 詞向量與多任務權重`,
+        q: `1. 某金融文件系統使用單一 Transformer 模型同時執行「合約分類」與「公司名稱擷取（NER）」，卻發現 NER 準確率上升時，文件分類反而退步。最合理的優先排查方向為何？`,
+        options: [
+          `換成維度較長的 One-Hot 向量取代上下文化表示`,
+          `認定 Transformer 架構無法同時支援分類與序列標註`,
+          `檢查各任務損失函數（Loss Function）的權重平衡，避免任務競爭`,
+          `將兩個輸出頭改名為多頭注意力即可自動解決`
+        ],
+        answer: 2,
+        rationale: `正確！NER 屬序列標註、合約歸類屬文件分類，兩者可共享編碼器與不同輸出頭（Multi-Head Outputs）。一升一降通常是損失權重失衡造成任務競爭，而非 Transformer 無法支援。`
+      },
+      {
+        tag: `L21102 · 電腦視覺粒度判斷`,
+        q: `2. 大型超市防損系統需在攝影機畫面中「精確描出每件商品與購物籃的逐像素輪廓」，且即使兩名顧客拿著相同商品也必須分開標記，應選用何種技術？`,
+        options: [
+          `語義分割（Semantic Segmentation）`,
+          `實例分割（Instance Segmentation）`,
+          `物件偵測（Object Detection）搭配較高 IoU`,
+          `影像分類（Image Classification）`
+        ],
+        answer: 1,
+        rationale: `正確！物件偵測只有矩形方框；語義分割雖有逐像素標記，但同類商品無法區分不同個體。需要逐像素遮罩（Mask）且區分同類不同物件，必須使用「實例分割」。`
+      },
+      {
+        tag: `L21103 & L21202 · RAG 檢索與成本優化`,
+        q: `3. 企業內部 RAG 問答系統檢索速度很快，但常檢索到主題相近卻答非所問的文件；同時每月帳單高達 85% 來自輸入端（10 塊檢索文件＋8,000 tokens 對話歷史）。下列哪項改善最對症下藥？`,
+        options: [
+          `只將向量檢索庫從 Faiss 更換為 ScaNN，並把 max_tokens 減半`,
+          `將所有即時客服問答改用非同步 Batch API 送出`,
+          `檢視查詢意圖與分段相關性，並對 System Prompt 啟用 Prompt Caching 及對話摘要壓縮`,
+          `要求模型回答盡量簡短，並完全關閉歷史對話`
+        ],
+        answer: 2,
+        rationale: `正確！Faiss／ScaNN 解決的是搜尋速度而非語意相關性；砍 max_tokens 只限制輸出且易截斷答案，Batch API 不適用於即時問答。針對輸入端成本應重用前綴快取並壓縮對話摘要。`
+      },
+      {
+        tag: `L21201 · AI 導入成效評估`,
+        q: `4. 電商推薦模型上線三個月後，離線 AUC 達 0.91，平均訂單金額由 $850 升至 $1,020，但點擊率（CTR）從 3.2% 微降至 3.1%，且每月推論成本為 $12,000。專案團隊宣稱「AUC 高達 0.91 故導入非常成功」，其核心盲點為何？`,
+        options: [
+          `AUC 達 0.91 代表推薦品質必定提升，CTR 下降可視為正常誤差`,
+          `CTR 下降代表模型完全失效，應立刻不經分析直接 Rollback`,
+          `僅依賴離線排序指標 AUC 下結論，忽略線上業務指標、成本與真實使用者互動的整體權衡`,
+          `平均訂單金額上升已足夠代表營收最佳化，無須再看其他指標`
+        ],
+        answer: 2,
+        rationale: `正確！離線指標（AUC）不等於線上商業成效，評估導入成效必須同步考量 CTR、轉換、客單價、延遲（85ms）與推論成本等整體表現。`
+      },
+      {
+        tag: `L21203 · 醫療隱私與可解釋性`,
+        q: `5. 某醫院結合公有雲 GPU 算力訓練 CT 影像模型，但受限 HIPAA 法規「患者原始影像不得離開醫院」，且醫師要求模型在 200ms 內以視覺熱圖標出異常區域。下列技術組合何者最合適？`,
+        options: [
+          `AES-256 加密影像上傳公有雲解密訓練 ＋ LIME 超像素擾動取樣`,
+          `聯邦學習（Federated Learning）僅傳模型更新至雲端 ＋ Grad-CAM 熱圖解釋`,
+          `建立 VPN 通道上傳原始影像 ＋ SHAP TreeExplainer`,
+          `對推論請求套用差分隱私 ＋ 要求廠商簽署無歧視聲明`
+        ],
+        answer: 1,
+        rationale: `正確！AES 或 VPN 傳輸到雲端解密仍使原始資料離開醫院；只有聯邦學習讓資料留在院內、僅交換模型更新。CNN 影像近即時（<200ms）視覺化解釋則首選 Grad-CAM，避免 LIME／Kernel SHAP 大量重複取樣延遲。`
+      },
+      {
+        tag: `L21301 & L21302 · 模型演進與線上監控`,
+        q: `6. 線上廣告點擊率（CTR）模型每天新增數百個行為特徵，且近期團隊發現系統無任何報錯，但線上預測準確率逐漸衰退。下列哪組策略最能治本？`,
+        options: [
+          `每週將固定架構 DNN 全量重訓一次，並固定隨機種子（Random Seed）`,
+          `採用增量學習（Incremental Learning）適應新增特徵，並在 MLOps 建立資料漂移與概念漂移監測`,
+          `對模型進行 INT8 量化以降低延遲，同時調高學習率加速收斂`,
+          `將 300 維以上特徵直接送入 DBSCAN 分群重新標註`
+        ],
+        answer: 1,
+        rationale: `正確！動態擴展的特徵空間適合採用增量學習持續適應；上線後無報錯卻準確率下降，主因常為資料漂移或概念漂移，須透過 MLOps 持續監控預警。高維空間會讓 DBSCAN 受維度詛咒失效。`
+      }
+    ];
+
+    const quizSelections = {};
+
+    function renderQuiz() {
+      const list = document.getElementById('quiz-list');
+      if (!list) return;
+
+      list.innerHTML = quizData.map(function (item, idx) {
+        const chosen = quizSelections[idx];
+        const hasChosen = typeof chosen === 'number';
+        const isCorrect = hasChosen && chosen === item.answer;
+
+        const optsHtml = item.options.map(function (optText, optIdx) {
+          let cls = 'quiz-opt';
+          if (hasChosen) {
+            if (optIdx === item.answer) cls += ' is-correct';
+            else if (optIdx === chosen) cls += ' is-wrong';
+          }
+          const labelChar = ['A', 'B', 'C', 'D'][optIdx];
+          return `<button type="button" class="${cls}" ${hasChosen ? 'disabled' : ''} onclick="selectQuizOption(${idx}, ${optIdx})">
+            <strong>(${labelChar})</strong> ${optText}
+          </button>`;
+        }).join('');
+
+        const fbClass = hasChosen ? (isCorrect ? 'quiz-feedback is-visible is-pass' : 'quiz-feedback is-visible is-fail') : 'quiz-feedback';
+        const fbTitle = hasChosen ? (isCorrect ? '判斷正確：' : '觀念解析：') : '';
+
+        return `<article class="quiz-q">
+          <div class="quiz-q-meta">${item.tag}</div>
+          <p class="quiz-q-text">${item.q}</p>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="${fbClass}" role="status">
+            <strong>${fbTitle}</strong>${hasChosen ? item.rationale : ''}
+          </div>
+        </article>`;
+      }).join('');
+
+      updateQuizScore();
+    }
+
+    function selectQuizOption(qIdx, optIdx) {
+      if (typeof quizSelections[qIdx] === 'number') return;
+      quizSelections[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      const el = document.getElementById('quiz-score-display');
+      if (!el) return;
+      const answeredKeys = Object.keys(quizSelections);
+      let correctCount = 0;
+      answeredKeys.forEach(function (k) {
+        const idx = Number(k);
+        if (quizSelections[idx] === quizData[idx].answer) correctCount += 1;
+      });
+      el.textContent = `作答進度：` + answeredKeys.length + ` / ` + quizData.length + ` 題｜答對 ` + correctCount + ` 題`;
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再點一次確認重設`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設測驗`;
+      Object.keys(quizSelections).forEach(function (k) {
+        delete quizSelections[k];
+      });
+      renderQuiz();
+    }
+
+    // =========================================================
+    // 8. INITIALIZATION
+    // =========================================================
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      initScrollReveal();
+      initExamChart();
+      renderCheatSheet();
+      renderQuiz();
+      updateReadingProgress();
+      window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    });
+  </script>
+</body>
+</html>
